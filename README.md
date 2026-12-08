@@ -1,16 +1,26 @@
 # Windows Display Switch
 
-Windows 通知区域小工具，可一键在指定单屏和扩展模式之间切换。
+**单屏与扩展，一键切换** · Keep one specific monitor or restore your extended desktop from the Windows tray.
 
-## 使用
+![Windows Display Switch cover illustration](docs/overview.png)
 
-1. 在 Windows「设置 → 系统 → 屏幕」点「标识」。
-2. 打开 WindowsDisplaySwitch.exe，点「识别屏幕」，对照同一台物理显示器选中要保留的屏幕。
-3. 点「只在 1 上显示」或「扩展显示器」。关闭窗口可收起到通知区域，左键单击通知区域图标可在两种模式间切换。
+[简体中文](#简体中文) · [English](#english) · [Build / 构建](#build--构建) · [Releases](../../releases)
 
-## 构建
+## 简体中文
 
-在此目录运行 PowerShell。
+**快速上手。** 先在 Windows 显示设置点「标识」，再在应用里点「识别屏幕」并选择要保留的屏幕。随后点「只在 1 上显示」或「扩展显示器」。
+
+关闭窗口后，单击托盘图标可在两种模式之间切换。扩展模式使用 Windows 保存的布局。 需要 Windows 11。设备选择保存在本机，应用无需联网。反馈问题时请遮盖截图中的个人信息和设备 ID。
+
+## English
+
+**Quick start.** Use Identify in Windows Display Settings, then click Identify screens (识别屏幕) in the app and select the monitor to keep. Click Only on 1 (只在 1 上显示) or Extend (扩展显示器).
+
+Close the window to keep the app in the tray. Click the tray icon to toggle between modes. Extend uses the layout saved by Windows. Requires Windows 11. Device selections stay on your PC, and the app works offline. Remove personal information and device IDs from screenshots when reporting an issue. The app interface is in Simplified Chinese.
+
+## Build / 构建
+
+Run in PowerShell from the repository root. 在仓库根目录打开 PowerShell。
 
 ```powershell
 $compiler = Join-Path $env:windir 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
@@ -18,12 +28,6 @@ New-Item -ItemType Directory -Force dist | Out-Null
 & $compiler /nologo /target:winexe /win32icon:ScreenSwitch.ico /out:dist/WindowsDisplaySwitch.exe Program.cs Display.cs
 ```
 
-## 兼容性与数据
-
-在 Windows 11 上构建，依赖 Windows 显示配置接口。扩展模式使用 Windows 保存的扩展布局。应用在当前用户的本地应用数据目录记住所选屏幕。程序无需联网。
-
-反馈问题时，请提供 Windows 版本、连接方式和复现步骤。分享日志或截图前，请遮盖用户名和显示设备标识。
-
-## 许可证
+## License / 许可证
 
 [MIT](LICENSE)
